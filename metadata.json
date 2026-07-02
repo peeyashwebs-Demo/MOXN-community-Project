@@ -1,0 +1,6 @@
+{
+  "name": "Community News & Gist Platform",
+  "description": "An editorial news publication and community forum featuring writer submission boards, review queues, comment threads, and editor moderation tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

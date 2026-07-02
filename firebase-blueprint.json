@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and state constraints.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "The user's display name" },
+        "email": { "type": "string", "description": "The user's email address" },
+        "role": { "type": "string", "enum": ["reader", "writer", "editor"], "description": "Role-based access group" },
+        "status": { "type": "string", "enum": ["active", "suspended"], "description": "Account status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the account was created" }
+      },
+      "required": ["username", "email", "role", "status", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Editorial article and its publication workflow states.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Headline" },
+        "body": { "type": "string", "description": "Story content (rich text/editor output)" },
+        "cover": { "type": "string", "description": "Hero cover image URL" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "published", "rejected"], "description": "State machine of article lifecycle" },
+        "authorId": { "type": "string", "description": "UID of the writer" },
+        "authorName": { "type": "string", "description": "Author's display name" },
+        "category": { "type": "string", "description": "Category slug" },
+        "tags": { "type": "array", "description": "Up to 10 metadata tags" },
+        "read_count": { "type": "integer", "description": "Total visits / read count" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "featured": { "type": "boolean", "description": "Is pinned/featured on the home page" },
+        "editorFeedback": { "type": "string", "description": "Rejection notes or change requests" }
+      },
+      "required": ["title", "body", "cover", "status", "authorId", "authorName", "category", "tags", "read_count", "createdAt", "featured"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Article categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Article discussion thread item",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "body": { "type": "string" },
+        "status": { "type": "string", "enum": ["approved", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "authorId", "authorName", "body", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile collection indexed by auth.uid"
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Editorial stories"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Article taxonomy list"
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Discussion comments"
+    }
+  }
+}
